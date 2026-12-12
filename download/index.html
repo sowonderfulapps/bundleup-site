@@ -3,15 +3,24 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Download Pompom on the App Store</title>
+  <title>Download Pompom</title>
   <meta name="robots" content="noindex">
   <!--
-    ★ APP STORE LINK — the single place to change it for the whole site.
-    Every "Download on the App Store" button on heypompom.com points here (/download/),
-    and this page forwards to the URL below. Change the URL in the two marked lines.
+    ★ STORE LINKS — the single place to change them for the whole site and the app.
+    Every "Download" button on heypompom.com and the family invite message in the app
+    (mobile/lib/ui/family/family_section.dart) point here (/download/). This page sends
+    Android phones to Google Play and everything else (iPhone, iPad, computers) to the App Store.
+    Change the URLs in the marked lines: ★ 1 is the App Store, ★ 2 is Google Play.
     The same short link works for ads, social bios and QR codes: https://heypompom.com/download/
   -->
-  <meta http-equiv="refresh" content="0; url=https://apps.apple.com/app/id6838939653"><!-- ★ 1 -->
+  <script>
+    (function () {
+      var appStore = "https://apps.apple.com/app/id6838939653"; // ★ 1
+      var googlePlay = "https://play.google.com/store/apps/details?id=app.bundleup"; // ★ 2
+      location.replace(/android/i.test(navigator.userAgent) ? googlePlay : appStore);
+    })();
+  </script>
+  <noscript><meta http-equiv="refresh" content="0; url=https://apps.apple.com/app/id6838939653"></noscript><!-- ★ 1 -->
   <link rel="icon" href="../favicon.ico" sizes="any">
   <link rel="stylesheet" href="../assets/css/style.css">
 </head>
@@ -19,10 +28,11 @@
   <main class="lost">
     <div class="wrap narrow">
       <img src="../assets/img/doll-boy.webp" width="433" height="840" alt="">
-      <h1>Opening the App Store…</h1>
-      <p class="lead">If nothing happens, tap the button below.</p>
+      <h1>Opening the store…</h1>
+      <p class="lead">If nothing happens, choose your store below.</p>
       <div class="cta-row">
-        <a class="appstore" href="https://apps.apple.com/app/id6838939653" aria-label="Download Pompom on the App Store"><!-- ★ 2 --><img src="https://toolbox.marketingtools.apple.com/api/badges/download-on-the-app-store/black/en-us?size=250x83" width="250" height="83" alt="Download on the App Store"></a>
+        <a class="appstore" href="https://apps.apple.com/app/id6838939653" aria-label="Download Pompom on the App Store"><!-- ★ 1 --><img src="https://toolbox.marketingtools.apple.com/api/badges/download-on-the-app-store/black/en-us?size=250x83" width="250" height="83" alt="Download on the App Store"></a>
+        <a class="btn btn-primary" style="min-height:54px" href="https://play.google.com/store/apps/details?id=app.bundleup">Get it on Google Play</a><!-- ★ 2 -->
       </div>
       <p class="small muted" style="margin-top:22px"><a href="../">Back to heypompom.com</a></p>
     </div>
